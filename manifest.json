@@ -1,7 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "My Extension",
-  "version": "1.0.0",
+  "name": "ARGMemo",
+  "version": "0.1.0",
+  "description": "ARGなどで使うメモ拡張機能。メモ作成時のサイトのリンクとマークダウン形式のメモを作成できるフィールドを追加します",
   "permissions": ["storage", "sidePanel", "tabs"],
   "action": {},
   "side_panel": { "default_path": "index.html" },

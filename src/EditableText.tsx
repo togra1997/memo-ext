@@ -1,8 +1,7 @@
 import { useState } from "react";
 import type { ChangeEvent, KeyboardEvent } from "react";
-import { TextField, IconButton, Stack } from "@mui/material";
+import { TextField, IconButton, Button } from "@mui/material";
 import EditIcon from "@mui/icons-material/Edit";
-import SaveIcon from "@mui/icons-material/Save";
 import CloseIcon from "@mui/icons-material/Close";
 
 type EditableTextProps = {
@@ -47,36 +46,36 @@ export function EditableText({ initialValue, url, onSave }: EditableTextProps) {
 
   if (isEditing) {
     return (
-      <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
+      <div className="flex items-center gap-2">
         <TextField
-          size="small"
           value={draft}
           onChange={handleChange}
           onKeyDown={handleKeyDown}
           autoFocus
         />
-        <IconButton
-          onClick={save}
-          aria-label="保存"
-          color="primary"
-        >
-          <SaveIcon />
-        </IconButton>
         <IconButton onClick={cancel} aria-label="キャンセル">
           <CloseIcon />
         </IconButton>
-      </Stack>
+      </div>
     );
   }
 
   return (
-    <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
-      <a href={url} target="_blank" rel="noopener noreferrer">
-        {text}
-      </a>
+    <div className="flex w-full items-center justify-between">
+      <Button
+        href={url}
+        target="_blank"
+        rel="noopener noreferrer"
+        disabled={!url}
+        draggable={false}
+        onKeyDown={(e) => e.stopPropagation()}
+        sx={{ textTransform: "none" }}
+      >
+        <span className="block max-w-[20ch] truncate text-xl">{text}</span>
+      </Button>
       <IconButton onClick={startEdit} aria-label="編集" size="small">
         <EditIcon fontSize="small" />
       </IconButton>
-    </Stack>
+    </div>
   );
 }

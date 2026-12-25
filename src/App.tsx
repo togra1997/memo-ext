@@ -1,7 +1,11 @@
 import { useAtom } from "jotai";
 import Memo from "./Memo";
 import SaveButton from "./SaveButton";
-import { cardsAtom, type CardProps } from "./store";
+import {
+  cardsAtom,
+  groupsAtom,
+  type CardProps,
+} from "./store";
 
 type tabInfo = {
   url: string | undefined;
@@ -9,6 +13,7 @@ type tabInfo = {
 };
 export default function App() {
   const [cards, setCards] = useAtom(cardsAtom);
+  const [groups, setGroups] = useAtom(groupsAtom);
   async function getActiveTabInfo(retries = 3, delayMs = 300) {
     for (let i = 0; i <= retries; i++) {
       try {
@@ -29,25 +34,38 @@ export default function App() {
     return null; // 最後まで取れなかった場合
   }
 
-  async function handleContentAdd() {
+  async function handleContentAdd(groupId: string) {
     const maxId =
       cards.length === 0
         ? 0
         : Math.max(...cards.map((card) => Number(card.id)));
-    const aa = await getActiveTabInfo();
+    const tabInfo = await getActiveTabInfo();
 
     const card: CardProps = {
       id: (maxId + 1).toString(),
-      title: aa?.url,
+      title: tabInfo?.title,
       content: "",
-      url: aa?.url,
+      url: tabInfo?.url,
+      groupId,
     };
     setCards([...cards, card]);
+    // 追加したカードが見えるようにグループを開く
+    setGroups(
+      groups.map((g) => (g.id === groupId ? { ...g, open: true } : g)),
+    );
   }
+
+  function handleGroupAdd() {
+    setGroups([
+      ...groups,
+      { id: crypto.randomUUID(), name: "新しいグループ", open: true },
+    ]);
+  }
+
   return (
     <>
-      <SaveButton handleContentAdd={() => handleContentAdd()} />
-      <Memo />
+      <SaveButton handleGroupAdd={handleGroupAdd} />
+      <Memo onAddCard={(groupId) => handleContentAdd(groupId)} />
     </>
   );
 }

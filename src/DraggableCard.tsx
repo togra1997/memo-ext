@@ -10,21 +10,21 @@ export function DraggableCard({ id, title }: Props) {
   const { attributes, listeners, setNodeRef, transform, isDragging } =
     useDraggable({ id })
 
+  // ドラッグ中の移動量だけインラインにする
   const style: React.CSSProperties = {
-    transform: CSS.Translate.toString(transform), // ドラッグ中の移動量
-    opacity: isDragging ? 0.6 : 1,
-    cursor: 'grab',
-    padding: 16,
-    width: 200,
-    background: '#fff',
-    border: '1px solid #ddd',
-    borderRadius: 8,
-    boxShadow: '0 2px 6px rgba(0,0,0,.15)',
-    touchAction: 'none', // タッチ操作でスクロールと競合しないように
+    transform: CSS.Translate.toString(transform),
   }
 
   return (
-    <div ref={setNodeRef} style={style} {...listeners} {...attributes}>
+    <div
+      ref={setNodeRef}
+      style={style}
+      {...listeners}
+      {...attributes}
+      className={`w-[200px] cursor-grab touch-none rounded-lg border border-[#ddd] bg-white p-4 shadow-[0_2px_6px_rgba(0,0,0,0.15)] ${
+        isDragging ? "opacity-60" : "opacity-100"
+      }`}
+    >
       {title}
     </div>
   )

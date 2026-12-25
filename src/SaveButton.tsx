@@ -1,11 +1,15 @@
+import CreateNewFolderIcon from "@mui/icons-material/CreateNewFolder";
+import { IconButton } from "@mui/material";
 type Props = {
-  handleContentAdd: () => void;
+  handleGroupAdd: () => void;
 };
-const SaveButton = ({ handleContentAdd }: Props) => {
+const SaveButton = ({ handleGroupAdd }: Props) => {
   return (
     <>
-      <div className="margin-left: auto;">
-        <button onClick={handleContentAdd}>+</button>
+      <div className="ml-auto">
+        <IconButton onClick={handleGroupAdd} aria-label="グループを追加">
+          <CreateNewFolderIcon></CreateNewFolderIcon>
+        </IconButton>
       </div>
     </>
   );
